@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.10)
+
+project(ThreadingEngine C ASM)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+
+include_directories(inc)
+
+set(SOURCES
+    src/thread.c
+    src/scheduler.c
+    src/arch/switch.s
+    testing/main.c
+)
+
+add_executable(threading_engine ${SOURCES})
