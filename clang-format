@@ -1,13 +1,23 @@
----
-BasedOnStyle: LLVM
+BasedOnStyle: Google
+
+ColumnLimit: 125
 IndentWidth: 4
-ColumnLimit: 150
-AllowShortFunctionsOnASingleLine: None
-AllowShortIfStatementsOnASingleLine: false
-BreakBeforeBraces: Attach
-PointerAlignment: Left
-ReflowComments: true
-SortIncludes: true
-SpaceAfterCStyleCast: false
-SpaceBeforeParens: ControlStatements
-...
+MaxEmptyLinesToKeep: 2
+
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: Empty
+
+Cpp11BracedListStyle: false
+
+AlignConsecutiveMacros: AcrossComments
+AlignConsecutiveBitFields: AcrossComments
+AlignAfterOpenBracket: DontAlign
+
+BinPackParameters: false
+BinPackArguments: false
+
+SortIncludes: false
+
+IndentPPDirectives: BeforeHash
+
+AlignEscapedNewlines: Left

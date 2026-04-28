@@ -13,13 +13,10 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-#include "thread.h"
+#include "engine.h"
 
 #define SIXTEEN_BYTE_ALIGN ~0xF
-
 #define NUM_RELEVANT_REGS 6
-
-extern void ctx_switch(TCB_t *old_thread, TCB_t *new_thread);
 
 static int thread_id_tracker = 0;
 
@@ -56,4 +53,6 @@ TCB_t *create_thread(void (*entry_point)(void), size_t stack_size) {
   tcb->stack_info.stack_base_ptr = stack_base;
 
   init_stack_frame(tcb, entry_point);
+
+  return tcb;
 }

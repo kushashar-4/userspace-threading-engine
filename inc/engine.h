@@ -36,6 +36,12 @@ typedef struct TCB_t {
   struct TCB_t *next;
 } TCB_t;
 
+// Thread functions
 TCB_t *create_thread(void (*entry_point)(void), size_t stack_size);
+
+// Scheduler functions
+void register_thread(TCB_t *tcb);
+void schedule(void);
+void scheduler_init(void);
 
 #endif
