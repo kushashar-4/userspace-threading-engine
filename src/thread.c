@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+#include "ENGINE_CONFIG.h"
 #include "engine.h"
 
 #define SIXTEEN_BYTE_ALIGN ~0xF
