@@ -6,6 +6,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/threading_engine.dir/src/thread.c.o.d"
   "CMakeFiles/threading_engine.dir/testing/main.c.o"
   "CMakeFiles/threading_engine.dir/testing/main.c.o.d"
+  "CMakeFiles/threading_engine.dir/utils/queue.c.o"
+  "CMakeFiles/threading_engine.dir/utils/queue.c.o.d"
   "threading_engine"
   "threading_engine.pdb"
 )

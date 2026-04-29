@@ -1,1 +1,1 @@
-/usr/bin/cc CMakeFiles/threading_engine.dir/src/thread.c.o CMakeFiles/threading_engine.dir/src/scheduler.c.o CMakeFiles/threading_engine.dir/src/arch/switch.s.o CMakeFiles/threading_engine.dir/testing/main.c.o -o threading_engine 
+/usr/bin/cc CMakeFiles/threading_engine.dir/src/thread.c.o CMakeFiles/threading_engine.dir/src/scheduler.c.o CMakeFiles/threading_engine.dir/src/arch/switch.s.o CMakeFiles/threading_engine.dir/utils/queue.c.o CMakeFiles/threading_engine.dir/testing/main.c.o -o threading_engine 

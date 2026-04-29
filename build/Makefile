@@ -209,6 +209,30 @@ testing/main.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/threading_engine.dir/build.make CMakeFiles/threading_engine.dir/testing/main.c.s
 .PHONY : testing/main.c.s
 
+utils/queue.o: utils/queue.c.o
+.PHONY : utils/queue.o
+
+# target to build an object file
+utils/queue.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/threading_engine.dir/build.make CMakeFiles/threading_engine.dir/utils/queue.c.o
+.PHONY : utils/queue.c.o
+
+utils/queue.i: utils/queue.c.i
+.PHONY : utils/queue.i
+
+# target to preprocess a source file
+utils/queue.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/threading_engine.dir/build.make CMakeFiles/threading_engine.dir/utils/queue.c.i
+.PHONY : utils/queue.c.i
+
+utils/queue.s: utils/queue.c.s
+.PHONY : utils/queue.s
+
+# target to generate assembly for a file
+utils/queue.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/threading_engine.dir/build.make CMakeFiles/threading_engine.dir/utils/queue.c.s
+.PHONY : utils/queue.c.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -228,6 +252,9 @@ help:
 	@echo "... testing/main.o"
 	@echo "... testing/main.i"
 	@echo "... testing/main.s"
+	@echo "... utils/queue.o"
+	@echo "... utils/queue.i"
+	@echo "... utils/queue.s"
 .PHONY : help
 
 

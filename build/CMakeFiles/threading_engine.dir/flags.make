@@ -5,13 +5,13 @@
 # compile C with /usr/bin/cc
 ASM_DEFINES = 
 
-ASM_INCLUDES = -I/home/kush-ashar/GitRepos/userspace-threading-engine/inc
+ASM_INCLUDES = -I/home/kush-ashar/GitRepos/userspace-threading-engine/inc -I/home/kush-ashar/GitRepos/userspace-threading-engine/utils
 
 ASM_FLAGS = 
 
 C_DEFINES = 
 
-C_INCLUDES = -I/home/kush-ashar/GitRepos/userspace-threading-engine/inc
+C_INCLUDES = -I/home/kush-ashar/GitRepos/userspace-threading-engine/inc -I/home/kush-ashar/GitRepos/userspace-threading-engine/utils
 
 C_FLAGS = -std=gnu11
 

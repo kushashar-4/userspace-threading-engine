@@ -53,6 +53,10 @@ TCB_t *create_thread(void (*entry_point)(void), size_t stack_size) {
   tcb->stack_info.stack_base_ptr = stack_base;
 
   init_stack_frame(tcb, entry_point);
+  register_thread(tcb);
 
   return tcb;
 }
+
+// TODO: implement lol
+void thread_sleep(TCB_t *tcb) { return; }

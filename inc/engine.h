@@ -1,7 +1,7 @@
 /**
  * @file thread.h
  * @author Kush Ashar (kushashar13@gmail.com)
- * @brief User-facing thread management API.
+ * @brief Thread management API (needs a fat refactor atm)
  * @version 0.1
  * @date 2026-04-27
  *
@@ -11,37 +11,26 @@
 
 #ifndef THREAD_H
 #define THREAD_H
-// Types
+
 #include <stddef.h>
 #include <stdint.h>
 
-#define MAX_STACK_SIZE 4096
-typedef struct {
-  void *stack_top_ptr;
-  void *stack_base_ptr;
-} TCB_StackInfo_t;
+#include "types.h"
+// Types
 
-typedef enum {
-  THREAD_READY = 0,
-  THREAD_RUNNING,
-  THREAD_BLOCKED,
-  THREAD_TERMINATED,
-} TCB_Status_e;
+#define MIN_STACK_SIZE 2048
+#define DEFAULT_STACK_SIZE 8192
+#define MAX_STACK_SIZE 1048576
 
-typedef struct TCB_t {
-  TCB_StackInfo_t stack_info;
-  TCB_Status_e status;
-  uint32_t id;
-
-  struct TCB_t *next;
-} TCB_t;
-
+// API functions
 // Thread functions
 TCB_t *create_thread(void (*entry_point)(void), size_t stack_size);
+void thread_sleep(TCB_t *tcb);
+void scheduler_start(void);
 
-// Scheduler functions
+// Scheduler functions (TODO: Separate these out into a private API instead of
+// public)
 void register_thread(TCB_t *tcb);
 void schedule(void);
-void scheduler_init(void);
 
 #endif

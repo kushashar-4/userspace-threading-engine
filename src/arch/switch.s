@@ -1,7 +1,7 @@
 .intel_syntax noprefix
-.global ctx_switch
+.global ctx_switch_asm
 .text
-ctx_switch:
+ctx_switch_asm:
     push rbx
     push rbp
     push r12
@@ -12,7 +12,7 @@ ctx_switch:
     mov QWORD PTR [rdi], rsp
     mov rsp, QWORD PTR [rsi]
 
-    pop r15
+    pop r15 
     pop r14
     pop r13
     pop r12

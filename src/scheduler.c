@@ -1,7 +1,7 @@
 /**
  * @file scheduler.c
  * @author Kush Ashar (kushashar13@gmail.com)
- * @brief Basic round-robin (for now) scheduler for user-defined threads.
+ * @brief Basic ready-queue based scheduler for user defined threads.
  * @version 0.1
  * @date 2026-04-27
  *
@@ -9,50 +9,24 @@
  *
  */
 
-#include "ENGINE_CONFIG.h"
-#include "engine.h"
+// #include "ENGINE_CONFIG.h"
 #include <stdio.h>
 #include <unistd.h>
 
-extern void ctx_switch(TCB_t *old_thread, TCB_t *new_thread);
+#include "engine.h"
+#include "queue.h"
+
+// Context switching functions
+extern void ctx_switch_asm(TCB_t *old_thread, TCB_t *new_thread);
 
 static TCB_t *curr_thread = NULL;
 static TCB_t *idle_thread = NULL;
 
-// Thread queues and helper functions, move to a utils module at some point
-typedef struct {
-  TCB_t *head;
-  TCB_t *tail;
-} TCBQueue_t;
+// Thread queues for scheduler logic
 
 static TCBQueue_t ready_queue;
 static TCBQueue_t blocked_queue;
 static TCBQueue_t terminated_queue;
-
-static void enqueue(TCBQueue_t *q, TCB_t *tcb) {
-  tcb->next = NULL;
-  if (q->tail == NULL) {
-    q->head = tcb;
-    q->tail = tcb;
-  } else {
-    q->tail->next = tcb;
-    q->tail = tcb;
-  }
-}
-
-static TCB_t *dequeue(TCBQueue_t *q) {
-  if (q->head == NULL)
-    return NULL;
-
-  TCB_t *ret_node = q->head;
-  q->head = q->head->next;
-
-  if (q->head == NULL) {
-    q->tail = NULL;
-  }
-
-  return ret_node;
-}
 
 static void idle_task(void) {
   while (1) {
@@ -74,51 +48,63 @@ void register_thread(TCB_t *tcb) {
 }
 
 /**
- * @brief Main scheduler logic. This entire function must be made into a
- * critical section
+ * @brief Main scheduler logic (round robin for now). TODO: This entire function
+ * must be made into a critical section
  *
  */
 void schedule(void) {
-#if SCH_TYPE_ROUND_ROBIN == 1
-  // Round robin scheduler implementation
-  //   TODO: Make this a critical section
-  // Find the next thread, if it is not NULL, it means something is waiting to
-  // run. Enqueue the current thread and switch to the new thread. If the next
-  // thread is NULL, check if the current thread is still running/not in blocked
-  // state. If so, keep running it. If not, run the idle thread.
   TCB_t *next_thread = dequeue(&ready_queue);
+  // If there is a next thread ready to run, stop running the current thread,
+  // enqueue the current thread, and context switch from the current thread to
+  // the next one ready to run
   if (next_thread != NULL) {
     curr_thread->status = THREAD_READY;
-    enqueue(&ready_queue, curr_thread);
+    // Only enqueue a current running thread
+    if (curr_thread != idle_thread) {
+      enqueue(&ready_queue, curr_thread);
+    }
 
     TCB_t *prev_thread = curr_thread;
     curr_thread = next_thread;
     curr_thread->status = THREAD_RUNNING;
 
-    ctx_switch(prev_thread, curr_thread);
+    ctx_switch_asm(prev_thread, curr_thread);
   } else {
+    // If there is no next thread in the queue, either keep running the current
+    // thread if it exists & is running, or context switch from the current
+    // thread to the idle thread.
     if (curr_thread != NULL && curr_thread->status == THREAD_RUNNING) {
       return;
     } else {
       TCB_t *prev_thread = curr_thread;
       curr_thread = idle_thread;
       curr_thread->status = THREAD_RUNNING;
-      ctx_switch(prev_thread, curr_thread);
+      ctx_switch_asm(prev_thread, curr_thread);
     }
   }
-
-#endif
-
-#if SCH_TYPE_PRIO == 1
-// Priority scheduler implementation
-#endif
-
-#if SCH_TYPE_FCFS == 1
-// First come first serve scheduler implementation
-#endif
 }
 
-void scheduler_init(void) {
-  idle_thread = create_thread(*idle_task, 10);
-  curr_thread = dequeue(&ready_queue);
+/**
+ * @brief Sets up scheduler and allows it to take over.
+ *
+ */
+// Called from main. Create a dummy TCB that we can context switch from into the
+// first ready task or the idle task. Also set up timer interrupts here.
+void scheduler_start(void) {
+  // Idle thread and main placeholder initialization
+  idle_thread = create_thread(*idle_task, MIN_STACK_SIZE);
+  static TCB_t main_placeholder;
+  curr_thread = &main_placeholder;
+
+  TCB_t *ready_thread = dequeue(&ready_queue);
+  if (ready_thread == NULL) {
+    ready_thread = idle_thread;
+  }
+
+  // Call function to set up timer interrupts
+
+  TCB_t *prev_thread = curr_thread;
+  curr_thread = ready_thread;
+  curr_thread->status = THREAD_RUNNING;
+  ctx_switch_asm(prev_thread, curr_thread);
 }

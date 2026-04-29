@@ -15,6 +15,7 @@ set(CMAKE_ASM_COMPILER_ID "GNU")
 # The include file search paths:
 set(CMAKE_ASM_TARGET_INCLUDE_PATH
   "/home/kush-ashar/GitRepos/userspace-threading-engine/inc"
+  "/home/kush-ashar/GitRepos/userspace-threading-engine/utils"
   )
 
 # The set of dependency files which are needed:
@@ -22,6 +23,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/kush-ashar/GitRepos/userspace-threading-engine/src/scheduler.c" "CMakeFiles/threading_engine.dir/src/scheduler.c.o" "gcc" "CMakeFiles/threading_engine.dir/src/scheduler.c.o.d"
   "/home/kush-ashar/GitRepos/userspace-threading-engine/src/thread.c" "CMakeFiles/threading_engine.dir/src/thread.c.o" "gcc" "CMakeFiles/threading_engine.dir/src/thread.c.o.d"
   "/home/kush-ashar/GitRepos/userspace-threading-engine/testing/main.c" "CMakeFiles/threading_engine.dir/testing/main.c.o" "gcc" "CMakeFiles/threading_engine.dir/testing/main.c.o.d"
+  "/home/kush-ashar/GitRepos/userspace-threading-engine/utils/queue.c" "CMakeFiles/threading_engine.dir/utils/queue.c.o" "gcc" "CMakeFiles/threading_engine.dir/utils/queue.c.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.
